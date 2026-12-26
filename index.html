@@ -385,6 +385,68 @@ dialog{scroll-padding-block:85px 95px}
  .status{font-size:10px}.sync{gap:5px}.topbar .brand{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Панели операций, статусы задач и месячная разбивка доходов */
+.nav-item{height:43px}.nav-head:not(:first-child){margin-top:23px}
+@media(max-height:840px){
+ nav{margin-top:10px}.nav-head:not(:first-child){margin-top:16px}.nav-head{margin-bottom:6px}
+ .nav-item{height:39px;margin:2px 0}.nav-foot{margin-top:16px}.local{margin-top:14px;padding-top:13px}
+}
+.goal{padding-top:0}.goal .inline{gap:5px 10px}
+.description{white-space:pre-wrap;line-height:1.6;margin:5px 0 9px;color:var(--text)}
+.task.week{--tone:var(--blue);--tint:var(--sky)}
+.task.soon{--tone:var(--orange);--tint:var(--peach)}
+.task.urgent{--tone:var(--red);--tint:var(--pink)}
+.task:is(.week,.soon,.urgent){border-radius:12px;border:0;border-left:4px solid var(--tone);margin:13px 0 4px;padding:15px;background:color-mix(in srgb,var(--tint) 53%,var(--paper))}
+.deadline{font-weight:650;color:color-mix(in srgb,var(--tone) 75%,var(--ink))}
+.position{display:flex;flex-direction:column;gap:20px}
+.holding-grid,.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.holding-grid{margin-top:auto}
+.holding-grid b,.earnings h2,.result-grid h2{display:block;font-size:16px;margin-top:4px;overflow-wrap:anywhere}
+.holding-grid>div:nth-child(-n+2) b{font-size:20px;letter-spacing:-.4px}
+.result-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.trade-links{border-top:1px solid var(--line);padding-top:16px;gap:7px}
+.trade-links .btn{font-size:13px;min-height:38px;padding:8px 10px;gap:6px;flex:1 0 auto}
+.trade-links .ico{width:16px;height:16px}
+#income-year{width:auto;min-width:104px;font-weight:600}
+.earnings>div{padding:17px 19px;background:var(--soft);border-radius:13px}
+.earnings h2{font-size:clamp(19px,1.55vw,25px);margin:5px 0}
+.earnings>div:first-child{background:var(--lilac)}.earnings>div:first-child h2{color:var(--accent-ink)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.month{display:flex;flex-direction:column;align-items:center;gap:9px;padding:10px 2px;border-radius:11px;color:var(--muted);font-size:13px}
+.month:hover,.month.chosen{background:var(--lilac);color:var(--accent-ink)}
+.month b{font-size:11px;max-width:100%;overflow-wrap:anywhere;color:var(--text)}
+.month-short{display:none}
+@media(max-width:555px){.month-total{display:none}.month-short{display:block}}
+.month-track{order:-1;display:flex;align-items:flex-end;border-radius:7px;width:55%;height:130px;background:var(--soft)}
+.month-track i{display:block;border-radius:7px;width:100%;background:linear-gradient(180deg,#937efd,#6650ed)}
+/* Клавиши калькулятора и конвертер */
+.calc-panels,.calc-panels .stack{align-items:start;align-content:start}
+.calc-screen,.conversion{padding:18px;border-radius:15px;background:var(--lilac);color:var(--accent-ink)}
+.calc-screen input{background:transparent;border:0;text-align:right;font-size:24px;padding:0 4px;box-shadow:none}
+.calc-screen output{display:block;min-height:31px;font-size:20px;overflow-wrap:anywhere;text-align:right;font-weight:600}
+.keypad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.keypad button{font-weight:550;font-size:20px;height:50px;border-radius:12px;background:var(--soft)}
+.keypad .symbol{color:var(--accent-ink);background:var(--lilac)}
+.keypad button:hover{background:var(--accent);color:white}
+.exchange{display:grid;align-items:end;gap:12px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.exchange button{color:var(--accent-ink);margin-bottom:4px}
+.conversion h2{font-size:25px;overflow-wrap:anywhere;margin:7px 0}
+@media(max-width:1100px){
+ .months{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .month-track{height:88px;max-width:50px}
+ .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trade-links .ico{display:none}
+}
+@media(max-width:720px){
+ .earnings>div:first-child{grid-column:1/-1}.earnings>div{padding:13px}.earnings small{font-size:12px}
+ .month b{font-size:10px}.month-track{width:60%;height:78px}
+ .holding-grid>div:nth-child(-n+2) b{font-size:17px}.holding-grid b{font-size:14px}
+ .holding-grid small{font-size:12px}.trade-links .btn{padding:8px;font-size:12px}
+ .task:is(.week,.soon,.urgent){padding:11px;gap:9px}
+ .task .tools{flex-direction:column}
+ .task .description{font-size:13px}
+ .exchange .field{grid-column:auto}.keypad button{height:44px}
+}
 </style>
 </head>
 <body>
@@ -426,6 +488,10 @@ dialog{scroll-padding-block:85px 95px}
 'use strict';
 // Встроенный набор пиктограмм. SVG не требует шрифтов или сетевых запросов.
 const icons={
+ income:'<path d="M3 8h18v13H3zM8 4h8M6 15h.1M18 15h.1"/><circle cx="12" cy="14.5" r="3"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1M12 12h.1M16 12h.1M8 16h.1M12 16h.1M16 16h.1"/>',
+ swap:'<path d="M3 7h18l-4-4M21 17H3l4 4"/>',
+ sell:'<path d="M3 12h17m-6-6 6 6-6 6M4 4v4m0 8v4"/>',
  overview:'<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
  layers:'<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
  wallet:'<path d="M20 8V6a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h15v10H6a3 3 0 0 1-3-3V7" transform="translate(0 -1)"/><path d="M21 12h-4a2 2 0 0 0 0 4h4"/>',
@@ -493,11 +559,12 @@ const currencies={RUB:'₽',USD:'$',EUR:'€',CNY:'¥',TON:'TON',BTC:'BTC'};
 const priorities={normal:'Средний',high:'Высокий',low:'Низкий'};
 const pages={
  overview:['Обзор','overview'],assets:['Мои активы','layers'],history:['История покупок','history'],
- snapshots:['Снапшоты','camera'],goals:['Цели','target'],tasks:['Задачи','tasks'],
- report:['Финансовый отчёт','report'],data:['Управление данными','data']
+ snapshots:['Снапшоты','camera'],income:['Доходы','income'],goals:['Цели','target'],tasks:['Задачи','tasks'],
+ report:['Финансовый отчёт','report'],calculator:['Калькулятор','calc'],data:['Управление данными','data']
 };
-const example={USD:90,EUR:100,CNY:12,TON:3,BTC:95000};
-const emptyState=()=>({version:1,theme:'light',purchases:[],prices:{},snapshots:[],goals:[],tasks:[],rates:{}});
+const fiatCodes=['USD','EUR','CNY'],cryptoCodes=['BTC','TON'];
+const rateCodes=[...fiatCodes,...cryptoCodes];
+const emptyState=()=>({version:2,theme:'light',purchases:[],operations:[],incomes:[],prices:{},snapshots:[],goals:[],tasks:[],rates:{}});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -527,7 +594,8 @@ const positive=n=>Number.isFinite(n)&&n>0&&n<=1e15;
 const assert=(ok,message)=>{if(!ok)throw new Error(message)};
 const titleOk=(s,size=100)=>typeof s==='string'&&s.trim().length>0&&s.length<=size;
 let db=emptyState(),page='overview',book,period='6',filter={asset:'',type:'',date:''},taskFilter='all';
-let syncing=false,loadFailed=false,syncId=0,toastTimer,submitHandler,plotObserver,lastCheck=0;
+let assetView='open',incomeYear=today().slice(0,4),incomeMonth='all';
+let syncing=false,loadFailed=false,syncId=0,toastTimer,submitHandler,plotObserver,lastCheck=0,lastFiatCheck=0;
 function toast(message){
  clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;
  toastTimer=setTimeout(()=>$('toast').hidden=true,3400);
@@ -535,12 +603,14 @@ function toast(message){
 function warnStorage(msg=''){
  $('storage-warning').hidden=!msg;$('storage-warning').textContent=msg;
 }
-// Получаем цену в рублях. У криптовалют исходные котировки заданы в долларах.
+// У криптовалют исходные котировки заданы в долларах. Отсутствие котировки не равно нулю.
 function rateFor(currency,data=db){
- const quoted=c=>data.rates[c]?.value??example[c];
  if(currency==='RUB')return 1;
- if(currency==='TON'||currency==='BTC')return quoted(currency)*quoted('USD');
- return quoted(currency);
+ const value=data.rates[currency]?.value;
+ if(!value)return null;
+ if(!cryptoCodes.includes(currency))return value;
+ const usd=data.rates.USD?.value;
+ return usd?value*usd:null;
 }
 function ticker(p){
  const n=norm(p.name);
@@ -556,59 +626,101 @@ function ticker(p){
  }
  return '';
 }
-// Хронологический пересчёт портфеля. Себестоимость списывается по среднему.
-// Внутренние переводы переносят вложенные рубли, не увеличивая сумму взносов.
+// Покупки и выплаты одной даты учитываем в порядке ввода, в том числе при реинвестировании.
+const nextOrder=data=>[...data.purchases,...data.operations].reduce((max,p)=>Math.max(max,p.order),0)+1;
+const eventOrder=(a,b)=>sortDates(a,b)||a.order-b.order;
+const payoutAsset=currency=>({name:currency,type:cryptoCodes.includes(currency)?'crypto':'cash',currency});
 function ledger(data){
- const groups=new Map();
- for(const p of [...data.purchases].sort(sortDates)){
+ const groups=new Map(),details=new Map(),flows=[];
+ let realized=0,dividends=0,proceeds=0,external=0;
+ function add(p,basis,receipt=false){
   const key=keyOf(p);
-  let basis=p.amount*p.rate;
-  if(p.source){
-   const src=groups.get(p.source);
-   assert(p.source!==key,'Для оплаты выберите другой актив.');
-   assert(src&&src.qty>0&&p.debit<=src.qty*(1+1e-12),
-    'Не хватает средств для покупки «'+p.name+'» от '+formatDate(p.date)+'. Проверьте дату, остаток и связанные операции.');
-   const share=p.debit>=src.qty*(1-1e-12)?1:p.debit/src.qty;
-   basis=src.cost*share;
-   src.qty=share===1?0:src.qty-p.debit;
-   src.cost*=1-share;src.nominal*=1-share;
-  }
-  const g=groups.get(key)||{key,name:p.name,type:p.type,currency:p.currency,qty:0,cost:0,nominal:0,rows:[]};
-  g.rows.push(p);g.qty+=p.qty;g.cost+=basis;g.nominal+=p.amount;
-  g.last=p.amount/p.qty;
+  const g=groups.get(key)||{key,name:p.name,type:p.type,currency:p.currency,qty:0,cost:0,nominal:0,rows:[],receipts:[],dividends:0,realized:0};
+  if(receipt)g.receipts.push(p.id);else g.rows.push(p);
+  g.qty+=p.qty;g.cost+=basis;g.nominal+=p.amount;
+  // Отдельно храним рублёвую оценку по курсам сделок на случай отсутствия котировок.
+  g.nominalRub=(g.nominalRub||0)+p.amount*p.rate;
   groups.set(key,g);
+ }
+ function debit(g,n,message){
+  assert(g&&g.qty>0&&n<=g.qty*(1+1e-12),message);
+  const share=n>=g.qty*(1-1e-12)?1:n/g.qty;
+  const basis=g.cost*share;
+  g.qty=share===1?0:g.qty-n;
+  g.cost*=1-share;g.nominal*=1-share;g.nominalRub*=1-share;
+  return basis;
+ }
+ const events=[...data.purchases.map(p=>({p})),...data.operations.map(p=>({p,operation:true}))];
+ events.sort((a,b)=>eventOrder(a.p,b.p));
+ for(const {p,operation} of events){
+  const total=p.amount*p.rate;
+  if(!operation){
+   let basis=total;
+   if(p.source){
+    assert(p.source!==keyOf(p),'Для оплаты выберите другой актив.');
+    basis=debit(groups.get(p.source),p.debit,'Не хватает средств для покупки «'+p.name+'» от '+formatDate(p.date)+'. Проверьте дату, остаток и связанные операции.');
+   }else{
+    external+=total;flows.push({date:p.date,delta:total});
+   }
+   add(p,basis);
+   continue;
+  }
+  const g=groups.get(p.asset);
+  assert(g,'Для операции от '+formatDate(p.date)+' нужна покупка этого актива не позднее указанной даты.');
+  let basis=0;
+  if(p.kind==='sale'){
+   basis=debit(g,p.qty,'Недостаточно «'+g.name+'» для продажи '+formatDate(p.date)+'. Проверьте количество и дату.');
+   g.realized+=total-basis;realized+=total-basis;proceeds+=total;
+   flows.push({date:p.date,delta:-basis});
+  }else{g.dividends+=total;dividends+=total}
+  // При зачислении возникает денежная позиция по стоимости поступления.
+  // Сам доход уже учтён в результате продажи или дивидендах.
+  if(p.keep){
+   add({...p,...payoutAsset(p.currency),qty:p.amount},total,true);
+   flows.push({date:p.date,delta:total});
+  }
+  details.set(p.id,{total:kopecks(total),basis:kopecks(basis),gain:kopecks(total-basis)});
  }
  let value=0,cost=0;
  const live=[];
  for(const g of groups.values()){
   const fx=rateFor(g.currency,data),symbol=ticker(g);
+  const market=symbol?rateFor(symbol,data):null;
   g.avg=g.qty?g.nominal/g.qty:0;
   g.manual=oneOf(data.prices,g.key);
-  g.unit=g.manual?data.prices[g.key]*fx:symbol?rateFor(symbol,data):g.last*fx;
+  g.fx=fx??(g.nominal?g.nominalRub/g.nominal:1);
+  const coinUSD=g.currency==='USD'&&cryptoCodes.includes(symbol)?data.rates[symbol]?.value:null;
+  g.unit=g.manual?data.prices[g.key]*g.fx:market??((coinUSD??g.avg)*g.fx);
+  g.estimated=(g.manual||!symbol)?!fx:!market;
   g.value=g.qty*g.unit;g.profit=kopecks(g.value-g.cost);
   assert([g.value,g.cost,g.unit,g.qty].every(Number.isFinite),'Проверьте величину сумм и количества.');
   if(g.qty>0){live.push(g);value+=g.value;cost+=g.cost}
  }
  value=kopecks(value);cost=kopecks(cost);
- return {groups,live:live.sort((a,b)=>b.value-a.value),cost,value,profit:kopecks(value-cost)};
+ const profit=kopecks(value-cost);
+ return {groups,live:live.sort((a,b)=>b.value-a.value),cost,value,profit,details,flows,
+  realized:kopecks(realized),dividends:kopecks(dividends),proceeds:kopecks(proceeds),
+  totalProfit:kopecks(value-cost+realized+dividends),external:kopecks(external)};
 }
 // Проверяем и введённые записи, и весь файл перед импортом, включая зависимости.
 function validate(data){
  const bad='Файл не соответствует формату резервной копии Финтрек.';
- assert(data&&data.version===1&&['light','dark'].includes(data.theme),bad);
+ assert(data&&data.version===2&&['light','dark'].includes(data.theme),bad);
  const ids=new Set();
- for(const list of ['purchases','goals','tasks','snapshots']){
+ for(const list of ['purchases','goals','tasks','snapshots','operations','incomes']){
   assert(Array.isArray(data[list]),bad);
   for(const row of data[list]){
    assert(row&&typeof row.id==='string'&&/^[\w-]{1,80}$/.test(row.id)&&!ids.has(row.id),bad);
    ids.add(row.id);
    assert(validDate(row.date),'Укажите корректную дату (не раньше 1900 года).');
-   if(list!=='snapshots')assert(titleOk(row.name),'Введите название (до 100 символов).');
+   if(['purchases','goals','tasks'].includes(list))assert(titleOk(row.name),'Введите название (до 100 символов).');
   }
  }
  for(const map of [data.prices,data.rates])assert(map&&typeof map==='object'&&!Array.isArray(map),bad);
  for(const [k,q] of Object.entries(data.rates)){
-  assert(oneOf(example,k)&&q&&positive(q.value)&&Number.isSafeInteger(q.at)&&q.at>0&&q.at<8640000000000000,bad);
+  assert(rateCodes.includes(k)&&q&&positive(q.value)&&Number.isSafeInteger(q.at)&&q.at>0&&q.at<8640000000000000,bad);
+  if(q.asOf!==undefined)assert(Number.isSafeInteger(q.asOf)&&q.asOf>0&&q.asOf<8640000000000000,bad);
+  if(q.day!==undefined)assert(validDate(q.day),bad);
  }
  for(const p of data.purchases){
   assert(oneOf(types,p.type)&&oneOf(currencies,p.currency)&&p.date<=today(),'Выберите тип, валюту и дату покупки не позднее сегодняшней.');
@@ -616,6 +728,16 @@ function validate(data){
   assert((p.currency!=='RUB'||p.rate===1)&&typeof p.note==='string'&&p.note.length<=600,bad);
   assert(typeof p.source==='string'&&(p.source?positive(p.debit):p.debit===0),bad);
  }
+ const noteOk=n=>typeof n==='string'&&n.length<=600;
+ const orders=new Set();
+ for(const p of [...data.purchases,...data.operations]){
+  assert(Number.isSafeInteger(p.order)&&p.order>0&&!orders.has(p.order),bad);orders.add(p.order);
+ }
+ for(const p of data.operations){
+  assert(['sale','dividend'].includes(p.kind)&&typeof p.asset==='string'&&oneOf(currencies,p.currency)&&positive(p.amount)&&positive(p.rate)&&noteOk(p.note)&&typeof p.keep==='boolean',bad);
+  assert((p.currency!=='RUB'||p.rate===1)&&p.date<=today()&&(p.kind!=='sale'||positive(p.qty)),'Проверьте дату, количество и курс операции.');
+ }
+ for(const p of data.incomes)assert(p.date<=today()&&positive(p.amount)&&p.amount>=.01&&noteOk(p.note),'Укажите сумму поступления от 0,01 ₽ и дату не позднее сегодняшней.');
  const dates=new Set();
  for(const s of data.snapshots){
   assert(!dates.has(s.date)&&[s.value,s.cost].every(v=>Number.isFinite(v)&&v>=0)&&s.date<=today(),'Проверьте даты и значения снапшотов.');
@@ -623,85 +745,302 @@ function validate(data){
  }
  const goals=new Set(data.goals.map(g=>g.id));
  for(const g of data.goals)assert(positive(g.target)&&g.target>=.01&&oneOf(priorities,g.priority),'Укажите сумму цели от 0,01 ₽ и приоритет.');
- for(const t of data.tasks)assert(oneOf(priorities,t.priority)&&(t.goal===''||goals.has(t.goal))&&typeof t.done==='boolean',bad);
+ for(const t of data.tasks)assert(oneOf(priorities,t.priority)&&(t.goal===''||goals.has(t.goal))&&typeof t.done==='boolean'&&noteOk(t.description),bad);
  const result=ledger(data);
+ for(const g of data.goals){
+  assert(['manual','portfolio','asset'].includes(g.mode)&&Number.isFinite(g.saved)&&g.saved>=0&&g.saved<=1e15,bad);
+  if(g.mode==='asset')assert(result.groups.has(g.asset),'С целью «'+g.name+'» связан этот актив. Сначала измените привязку цели.');
+ }
  for(const [key,price] of Object.entries(data.prices))assert(result.groups.has(key)&&positive(price),'Некорректная цена актива.');
  return result;
 }
-// Транзакционное сохранение. Перед записью проверяем копию, при ошибках исходные данные остаются на месте.
-function readState(){
- try{
-  const raw=localStorage.getItem(KEY);
-  if(raw){const parsed=JSON.parse(raw);validate(parsed);db=parsed}
- }catch(e){
-  loadFailed=true;
-  warnStorage('Не удалось прочитать хранилище. Исходные данные защищены от перезаписи. Проверьте доступ к localStorage или восстановите копию в разделе «Управление данными».');
+// IndexedDB. Для каждой коллекции отдельное хранилище с индексом по дате.
+// Настройки, котировки и порядок записей храним в meta.
+const collections=['purchases','operations','goals','tasks','incomes','snapshots'];
+const stores=['meta',...collections];
+let base=null,revision=0,writeQueue=Promise.resolve(),channel=null,legacyRaw=null;
+function openDatabase(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(KEY,1);
+  request.onupgradeneeded=()=>{
+   const idb=request.result;
+   idb.createObjectStore('meta');
+   for(const name of collections){
+    const store=idb.createObjectStore(name,{keyPath:'id'});
+    store.createIndex('byDate','date');
+   }
+  };
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+  request.onblocked=()=>warnStorage('Закройте другие вкладки Финтрек, чтобы завершить обновление базы.');
+ });
+}
+function readBase(){
+ return new Promise((resolve,reject)=>{
+  const tx=base.transaction(stores,'readonly');
+  const header=tx.objectStore('meta').get('state');
+  const lists=collections.map(name=>tx.objectStore(name).getAll());
+  tx.onabort=()=>reject(tx.error);
+  tx.oncomplete=()=>{
+   try{
+    if(!header.result){
+     assert(lists.every(request=>!request.result.length),'Не найдены настройки базы.');
+     resolve(null);return;
+    }
+    const {revision,settings,ids}=header.result;
+    const data={...settings};
+    collections.forEach((name,i)=>{
+     const map=new Map(lists[i].result.map(row=>[row.id,row]));
+     assert(ids[name].length===map.size,'Нарушена целостность базы.');
+     data[name]=ids[name].map(id=>map.get(id));
+    });
+    validate(data);
+    resolve({data,revision});
+   }catch(e){reject(e)}
+  };
+ });
+}
+// Атомарная запись и защита от перезаписи более свежей версии в другой вкладке.
+function saveBase(next,replace=false){
+ assert(base,'База недоступна. Разрешите хранение данных в браузере.');
+ const expected=revision;
+ return new Promise((resolve,reject)=>{
+  const tx=base.transaction(stores,'readwrite');
+  const meta=tx.objectStore('meta'),check=meta.get('state');
+  let conflict=false;
+  check.onsuccess=()=>{
+   if((check.result?.revision??0)!==expected){conflict=true;tx.abort();return}
+   const settings={...next},ids={};
+   for(const name of collections){
+    const store=tx.objectStore(name);
+    delete settings[name];
+    ids[name]=next[name].map(row=>row.id);
+    const previous=new Map(replace?[]:db[name].map(row=>[row.id,row]));
+    if(replace)store.clear();
+    for(const row of next[name]){
+     if(JSON.stringify(previous.get(row.id))!==JSON.stringify(row))store.put(row);
+     previous.delete(row.id);
+    }
+    for(const id of previous.keys())store.delete(id);
+   }
+   meta.put({revision:expected+1,settings,ids},'state');
+  };
+  tx.oncomplete=()=>resolve(expected+1);
+  tx.onabort=()=>reject(new Error(conflict?'Данные изменены в другой вкладке. Обновите страницу и повторите действие.':'Не удалось записать изменения в IndexedDB. Проверьте доступ и свободное место.'));
+ });
+}
+// Конвертер копий. Все цели версии 1 сохраняют привязку к портфелю.
+function convertBackup(raw){
+ assert(raw&&[1,2].includes(raw.version),'Неподдерживаемая версия файла.');
+ const data=clone(raw);
+ if(data.version===1){
+  data.version=2;data.operations=[];data.incomes=[];
+  data.purchases.forEach((p,i)=>p.order=i+1);
+  data.goals.forEach(g=>Object.assign(g,{mode:'portfolio',asset:'',saved:0}));
+  data.tasks.forEach(t=>t.description=t.description||'');
+ }
+ validate(data);return data;
+}
+async function readState(){
+ base=await openDatabase();
+ base.onversionchange=()=>{base.close();base=null;loadFailed=true;warnStorage('База обновлена в другом окне. Перезагрузите страницу.')};
+ const saved=await readBase();
+ if(saved){db=saved.data;revision=saved.revision;return}
+ // Только первый запуск. Удаляем старый ключ строго после успешного обратного чтения.
+ legacyRaw=localStorage.getItem(KEY);
+ if(legacyRaw){
+  const next=convertBackup(JSON.parse(legacyRaw));
+  revision=await saveBase(next,true);
+  const verify=await readBase();
+  assert(verify?.revision===revision&&JSON.stringify({...next,...verify.data})===JSON.stringify(next),'Проверка переноса не пройдена.');
+  db=verify.data;
+  if(localStorage.getItem(KEY)===legacyRaw)localStorage.removeItem(KEY);
+  legacyRaw=null;
+  toast('Ваши данные перенесены в IndexedDB');
  }
 }
-function commit(next,message='',mode='save'){
- if(loadFailed&&mode==='save')throw new Error('Хранилище недоступно. Проверьте настройки браузера или восстановите копию.');
- const result=validate(next);
- try{
-  if(mode==='clear')localStorage.removeItem(KEY);
-  else localStorage.setItem(KEY,JSON.stringify(next));
- }catch{throw new Error('Не удалось сохранить изменения. Проверьте доступ к localStorage и свободное место.')}
- db=next;book=result;loadFailed=false;warnStorage();
- if(mode!=='save'){syncId++;syncing=false;lastCheck=0;resetFilters();taskFilter='all';period='6'}
- render();if(message)toast(message);
+// Изменения котировок и форм проходят через одну очередь. Интерфейс обновляется после завершения транзакции.
+function enqueue(job){
+ const result=writeQueue.then(job);
+ writeQueue=result.catch(()=>{});
+ return result;
 }
-function update(fn,message){
- const next=clone(db);fn(next);commit(next,message);
+const skipWrite=Symbol('skip');
+function commit(change,message='',mode='save'){
+ return enqueue(async()=>{
+  if(loadFailed&&mode==='save')throw new Error('Хранилище недоступно. Проверьте настройки браузера или восстановите копию.');
+  const next=typeof change==='function'?clone(db):change;
+  if(typeof change==='function'&&change(next)===skipWrite)return;
+  const result=validate(next);
+  revision=await saveBase(next,mode!=='save');
+  db=next;book=result;loadFailed=false;warnStorage();
+  if(mode!=='save'){
+   syncId++;syncing=false;lastCheck=lastFiatCheck=mode==='clear'?0:Date.now();
+   resetFilters();taskFilter='all';period='6';assetView='open';incomeYear=today().slice(0,4);incomeMonth='all';
+   if(legacyRaw){try{localStorage.removeItem(KEY)}catch{}legacyRaw=null}
+  }
+  channel?.postMessage(revision);
+  render();if(message)toast(message);
+ });
+}
+function update(fn,message){return commit(fn,message)}
+function listenToDatabase(){
+ if(!('BroadcastChannel' in window))return;
+ channel=new BroadcastChannel(KEY);
+ channel.onmessage=e=>enqueue(async()=>{
+  if(e.data<=revision||!base)return;
+  const saved=await readBase();
+  if(!saved||saved.revision<=revision)return;
+  revision=saved.revision;db=saved.data;book=ledger(db);syncId++;syncing=false;
+  render();
+ }).catch(()=>warnStorage('Не удалось прочитать изменения другой вкладки. Перезагрузите страницу.'));
 }
 function resetFilters(){filter={asset:'',type:'',date:''}}
 // Открытые источники вызываются без ключей, сторонних скриптов или передачи пользовательских данных.
-// При сбое по каждой валюте остаётся собственная последняя цена либо явно отмеченный пример.
-async function getJSON(url){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),5500);
+// Даты ЦБ относятся к московскому времени независимо от часового пояса устройства.
+const moscowDate=(at=Date.now())=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(at));
+const recent=(asOf,maxAge)=>Number.isFinite(asOf)&&asOf<=Date.now()+120000&&Date.now()-asOf<=maxAge;
+async function getJSON(url,timeout=4200){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);
  try{
   const res=await fetch(url,{signal:ctrl.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
-  if(!res.ok)throw Error('Нет ответа');return await res.json();
- }finally{clearTimeout(timer)}
+  if(res.ok)return await res.json();
+ }catch{/* Сбой одного источника не должен мешать загрузке других пар. */}
+ finally{clearTimeout(timer)}
+ return null;
 }
-async function refreshRates(manual=false){
- if(syncing)return;
- const request=++syncId;syncing=true;renderRates();
- const [fiat,crypto]=await Promise.allSettled([
-  getJSON('https://www.cbr-xml-daily.ru/daily_json.js'),
-  getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,the-open-network&vs_currencies=usd')
- ]);
- if(request!==syncId)return;
- const values={BTC:crypto.value?.bitcoin?.usd,TON:crypto.value?.['the-open-network']?.usd};
- for(const c of ['USD','EUR','CNY']){
-  const row=fiat.value?.Valute?.[c];values[c]=row?.Value/row?.Nominal;
+// Вечером в поле Value уже может быть курс на завтра. Previous относится к предыдущему дню действия.
+function cbrQuotes(payload,day){
+ const rates={};
+ const current=payload?.Date?.slice?.(0,10);
+ if(!validDate(current))return rates;
+ const usePrevious=current>day;
+ const effective=usePrevious?payload.PreviousDate?.slice?.(0,10):current;
+ if(!validDate(effective)||effective>day||Date.parse(day)-Date.parse(effective)>14*864e5)return rates;
+ for(const c of fiatCodes){
+  const row=payload.Valute?.[c];
+  const value=(usePrevious?row?.Previous:row?.Value)/row?.Nominal;
+  if(positive(value))rates[c]={value,day:effective,source:'ЦБ РФ'};
  }
- const now=Date.now(),next=clone(db);let count=0;
- for(const [c,value] of Object.entries(values))if(positive(value)){next.rates[c]={value,at:now};count++}
- syncing=false;lastCheck=now;
- if(count&&!loadFailed){
+ return rates;
+}
+async function fetchFiat(){
+ const day=moscowDate();
+ const base='https://www.cbr-xml-daily.ru/';
+ const rates=cbrQuotes(await getJSON(base+'daily_json.js'),day);
+ if(fiatCodes.every(c=>rates[c]))return rates;
+ // Второй запрос к архиву идёт одновременно с независимым резервным источником.
+ const [archive,other]=await Promise.all([
+  getJSON(base+'archive/'+day.replaceAll('-','/')+'/daily_json.js'),
+  getJSON('https://open.er-api.com/v6/latest/USD')
+ ]);
+ const official=cbrQuotes(archive,day);
+ const asOf=Number(other?.time_last_update_unix)*1000;
+ for(const c of fiatCodes){
+  if(rates[c])continue;
+  if(official[c]){rates[c]=official[c];continue}
+  // Сохраняем официальный курс за сегодня, даже если временно доступен только резервный API.
+  if(db.rates[c]?.day===day&&db.rates[c].source==='ЦБ РФ')continue;
+  const value=other?.rates?.RUB/(c==='USD'?1:other?.rates?.[c]);
+  if(other?.base_code==='USD'&&positive(value)&&recent(asOf,72*3600e3)){
+   rates[c]={value,asOf,source:'ExchangeRate-API'};
+  }
+ }
+ return rates;
+}
+// Криптовалюты котируются непосредственно в USD. У каждой пары своя метка времени.
+async function fetchCrypto(){
+ const json=await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,the-open-network&vs_currencies=usd&include_last_updated_at=true&precision=full');
+ const rates={};
+ await Promise.all(cryptoCodes.map(async c=>{
+  const row=json?.[c==='BTC'?'bitcoin':'the-open-network'];
+  const valid=(value,stamp)=>positive(value)&&recent(stamp,15*60000)&&stamp>=(db.rates[c]?.asOf??0);
+  const asOf=Number(row?.last_updated_at)*1000;
+  if(valid(row?.usd,asOf)){rates[c]={value:row.usd,asOf,source:'CoinGecko'};return}
+  const trade=await getJSON('https://api.exchange.coinbase.com/products/'+c+'-USD/ticker');
+  const stamp=Date.parse(trade?.time),value=Number(trade?.price);
+  if(valid(value,stamp))rates[c]={value,asOf:stamp,source:'Coinbase'};
+ }));
+ return rates;
+}
+// Обе группы загружаются независимо. Медленный запрос не блокирует отрисовку готовых цен.
+async function refreshRates(manual=false,background=false){
+ if(syncing)return;
+ const request=++syncId,start=Date.now();
+ syncing=true;renderRates();
+ let count=0;
+ const apply=async quotes=>{
+  if(request!==syncId||loadFailed)return;
   try{
-   commit(next);
+   let added=0;
+   await update(next=>{
+    if(request!==syncId)return skipWrite;
+    for(const [c,q] of Object.entries(quotes)){
+     const old=next.rates[c];
+     if(background&&old?.manual)continue;
+     if(q.day&&old?.day&&q.day<old.day)continue;
+     next.rates[c]={...q,at:start};added++;
+    }
+    if(!added)return skipWrite;
+   });
+   count+=added;
    if($('modal').open&&$('calculation'))$('fields').dispatchEvent(new Event('rates-ready'));
-  }catch(e){warnStorage(e.message);renderRates();return}
- }else renderRates();
- if(manual)toast(count===5?'Курсы обновлены':count?'Обновлена часть курсов. Подробности доступны по времени обновления.':'Нет связи с источниками. Курсы остались без изменений.');
+  }catch(e){warnStorage(e.message)}
+ };
+ // В фоновом режиме не опрашиваем ежедневно публикуемый курс каждые несколько минут.
+ const needFiat=!background||fiatCodes.some(c=>{
+  const q=db.rates[c];
+  return !q||(!q.manual&&(!recent(q.at,3600e3)||moscowDate(q.at)!==moscowDate()));
+ });
+ await Promise.allSettled([needFiat?fetchFiat().then(apply):null,fetchCrypto().then(apply)]);
+ if(request!==syncId)return;
+ syncing=false;lastCheck=start;if(needFiat)lastFiatCheck=start;renderRates();
+ if(manual)toast(count===rateCodes.length?'Курсы обновлены':count?'Обновлена часть курсов. Нажмите на пару, чтобы увидеть источник.':'Нет новых котировок. Можно ввести курс вручную.');
 }
 const moneyIcons={
  USD:'<circle cx="16" cy="16" r="16" fill="#23b784"/><path d="M21 11.5C20 7.8 11.3 8 11.3 12c0 5 9.6 2.3 9.6 7.4 0 4.3-9 4.6-10.2.4M16 6.5v19" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"/>',
  TON:'<circle cx="16" cy="16" r="16" fill="#24a4ed"/><path d="M9.5 9.5h13q2 0 1 2L16 24 8.5 11.5q-1-2 1-2zM16 10v13" fill="none" stroke="white" stroke-width="2.1" stroke-linejoin="round"/>',
  BTC:'<circle cx="16" cy="16" r="16" fill="#ff9b24"/><g transform="rotate(14 16 16)" fill="white"><path fill-rule="evenodd" d="M9.8 8.6h8q5.5 0 5.3 4-.2 2.2-2.5 3 3.2 1 3.1 3.8-.2 4-5.8 4h-8l.5-2.4h1.9V11h-2.5zm6 2.4v3.7c5.6.4 5.6-4.1 0-3.7zm0 6v4.1c6.7.4 6.7-4.5 0-4.1Z"/><path d="M14 6h1.8v4H14zm3.5 0h1.8v4h-1.8zM14 22h1.8v4H14zm3.5 0h1.8v4h-1.8z"/></g>'
 };
+// Показываем дату действия ЦБ или время самой сделки отдельно от момента запроса.
+function quoteInfo(c){
+ const q=db.rates[c];if(!q)return syncing?'Загрузка…':'Нет курса';
+ const source=q.manual?'Вручную':q.source||'Сохранённый курс';
+ const ts=q.asOf||q.at;
+ const when=q.day?'с '+formatDate(q.day):formatDate(iso(new Date(ts)))+' '+time(ts);
+ return source+' · '+when;
+}
 function renderRates(){
  const list=['USD','TON','BTC'],stamps=list.map(c=>db.rates[c]?.at||0);
- $('quotes').innerHTML=list.map(c=>`<button class="rate" data-action="rates" title="${db.rates[c]?'Получено '+formatDate(iso(new Date(db.rates[c].at)))+' в '+time(db.rates[c].at):'Пример курса'} · Изменить курс">
-  <svg class="coin" viewBox="0 0 32 32" aria-hidden="true">${moneyIcons[c]}</svg><span class="pair">${c}/${c==='USD'?'RUB':'USD'}</span>
-  <span class="rate-value">${syncing&&!db.rates[c]?'—':numeric(db.rates[c]?.value??example[c],2)}&nbsp;${c==='USD'?'₽':'$'}</span></button>`).join('');
- const last=Math.max(...stamps),sample=stamps.includes(0),mixed=new Set(stamps).size>1;
+ $('quotes').innerHTML=list.map(c=>{
+  const q=db.rates[c];
+  const price=q?numeric(q.value,c==='BTC'?2:4)+'&nbsp;'+(c==='USD'?'₽':'$'):'—';
+  return `<button class="rate" data-action="rates" title="${esc(quoteInfo(c))} · Изменить курс">
+   <svg class="coin" viewBox="0 0 32 32" aria-hidden="true">${moneyIcons[c]}</svg><span class="pair">${c}/${c==='USD'?'RUB':'USD'}</span>
+   <span class="rate-value">${price}</span></button>`;
+ }).join('');
+ const last=Math.max(...stamps);
+ const stale=list.some(c=>{
+  const q=db.rates[c];
+  return !q||(!q.manual&&!recent(q.asOf||q.at,c==='USD'?36*3600e3:15*60000));
+ });
+ const manual=list.some(c=>db.rates[c]?.manual);
+ const cached=lastCheck>last;
+ const partial=stamps.includes(0)||list.some(c=>!db.rates[c]?.manual&&db.rates[c]?.at<(c==='USD'?lastFiatCheck:lastCheck));
+ const reserve=db.rates.USD?.source==='ExchangeRate-API';
  $('refresh').disabled=syncing;
- $('status').className='status'+(syncing?' busy':sample||mixed||Date.now()-last>864e5?' stale':'');
- const manual=list.some(c=>db.rates[c]?.manual&&db.rates[c].at===last);
- const status=sample?(last?'Есть примеры':'Пример курсов'):manual?'Вручную':mixed?'Частично':lastCheck>last?'Сохранено':'Обновлено';
- $('status').textContent=syncing?'Обновление...':status+(last||lastCheck?' · '+time(last||lastCheck):'');
+ $('status').className='status'+(syncing?' busy':stale||cached||partial||reserve?' stale':'');
+ const status=!last?'Нет курсов':cached?'Сохранено':partial?'Частично':manual?'Вручную':stale?'Устарело':reserve?'Резерв':'Обновлено';
+ $('status').textContent=syncing?'Обновление...':status+(last?' · '+time(last):'');
+ if($('modal').open&&$('fields').querySelector('.rate-field')){
+  for(const c of rateCodes){
+   const el=input(c);
+   el.placeholder=db.rates[c]?quoteValue(c):'Введите курс';
+   el.closest('label').querySelector('small').textContent=quoteInfo(c);
+  }
+ }
 }
+const quoteValue=c=>numeric(db.rates[c].value,c==='BTC'?2:6);
 
 // Общие элементы интерфейса. Текст из форм экранируется перед вставкой в HTML.
 function btn(action,text,name='',cls='',id=''){
@@ -730,11 +1069,11 @@ function metrics(){
   ${hero?heroArt():''}<div class="row">${ic}${label}</div>
   <strong class="metric-val ${note.length>12?'long':''} ${cls}">${note}</strong><div class="sub">${sub}</div></section>`;
  return `<div class="trio">
-  ${card(true,box('wallet'),'<span class="full-label">Текущая стоимость портфеля</span><span class="short-label">Стоимость портфеля</span>',rub(value),'≈ '+amount(value/rateFor('USD'),'USD'))}
-  ${card(false,box('coins'),'Вложено',rub(cost),'По курсам покупки')}
+  ${card(true,box('wallet'),'<span class="full-label">Текущая стоимость портфеля</span><span class="short-label">Стоимость портфеля</span>',rub(value),value&&!rateFor('USD')?'Нет курса USD/RUB':'≈ '+amount(value?value/rateFor('USD'):0,'USD'))}
+  ${card(false,box('coins'),'Вложено',rub(cost),'В открытых позициях')}
   ${card(false,box('trend',profit<0?'red':'green'),'Прибыль / Убыток',signed(profit),
-    `<span class="chip ${profit<0?'red':'green'}">${icon(profit<0?'down':'up')}${percent(ratio)}</span><span class="period">за всё время</span>`,pnl(profit))}
- </div>`;
+    `<span class="chip ${profit<0?'red':'green'}">${icon(profit<0?'down':'up')}${percent(ratio)}</span><span class="period">по позициям</span>`,pnl(profit))}
+ </div>${book.live.some(g=>g.estimated)?hint('Часть курсов недоступна. Для этих позиций использованы данные покупок. <button class="link" data-action="rates">Указать курсы</button>'):''}`;
 }
 function counts(){
  const counter=(ref,ic,cls,label,value)=>`<a href="#${ref}" class="stat">${box(ic,cls)}<span>${label}</span><b>${value}</b>${icon('next')}</a>`;
@@ -767,7 +1106,7 @@ function distribution(){
 // До первой фиксации доступны только фактические взносы. Отдельно добавляем точные даты и текущую оценку.
 function series(){
  const now=today(),end=localDate(now),snaps=[...db.snapshots].sort(sortDates);
- const buys=db.purchases.filter(p=>!p.source).sort(sortDates);
+ const buys=book.flows;
  const first=[buys[0]?.date,snaps[0]?.date,now].filter(Boolean).sort()[0];
  const months=(end.getFullYear()-Number(first.slice(0,4)))*12+end.getMonth()-Number(first.slice(5,7))+2;
  const length=period==='all'?Math.max(6,months):Number(period);
@@ -778,10 +1117,10 @@ function series(){
  for(let i=0;i<length;i++){
   const d=new Date(start.getFullYear(),start.getMonth()+i,1,12),date=iso(d);
   labels.push({date,label:mNames[d.getMonth()]+(length>10?' '+String(d.getFullYear()).slice(-2):'')});
-  while(bi<buys.length&&buys[bi].date<=date){const p=buys[bi++];cost+=p.amount*p.rate}
+  while(bi<buys.length&&buys[bi].date<=date){const p=buys[bi++];cost+=p.delta}
   while(si<snaps.length&&snaps[si].date<=date)last=snaps[si++];
   if(last?.date===date||date===now)continue;
-  points.push({date,cost:Math.max(last?.cost||0,cost),value:last?.value??cost,
+  points.push({date,cost:Math.max(0,kopecks(cost)),value:last?.value??Math.max(0,kopecks(cost)),
    source:last?'Снапшот от '+formatDate(last.date):cost?'Оценка по взносам':'Нет вложений'});
  }
  for(const s of snaps)if(s.date>=iso(start))points.push({...s,source:'Снапшот'});
@@ -851,30 +1190,48 @@ function drawPlot(){
  };
 }
 
-// Цели используют текущую оценку всего портфеля. Месячный темп рассчитан по средней длине месяца.
-const activeGoals=()=>db.goals.filter(g=>g.target>book.value).sort(sortDates);
+// Независимая оценка каждой цели и склонение оставшегося срока.
+function goalValue(g){
+ if(g.mode==='asset')return kopecks(book.groups.get(g.asset)?.value||0);
+ return g.mode==='portfolio'?book.value:g.saved;
+}
+const activeGoals=()=>db.goals.filter(g=>goalValue(g)<g.target).sort(sortDates);
 const priority=p=>`<span class="chip ${p==='high'?'red':p==='low'?'green':'blue'}">${priorities[p]}</span>`;
+function duration(n){
+ const d=Math.abs(n);
+ return d+' '+(d%100>=11&&d%100<=14?'дней':d%10===1?'день':[2,3,4].includes(d%10)?'дня':'дней');
+}
+function deadline(days){
+ return days<0?'Просрочено на '+duration(days):days===0?'Срок сегодня':(days%10===1&&days%100!==11?'Остался ':'Осталось ')+duration(days);
+}
 function goalRow(g,mini=false){
- const progress=Math.min(100,book.value/g.target*100),remain=Math.max(0,g.target-book.value),days=daysLeft(g.date);
+ const value=goalValue(g),progress=Math.min(100,value/g.target*100),remain=kopecks(Math.max(0,g.target-value)),days=daysLeft(g.date);
  const daily=remain/Math.max(1,days),monthly=Math.min(remain,daily*365.25/12);
  const saving=(n,label)=>`<p><b>${rub(Math.ceil(n*100-1e-8)/100)}</b>${label}</p>`;
- return `<article class="item">
+ const source=g.mode==='manual'?'Вручную':g.mode==='portfolio'?'Весь портфель':labelOf(book.groups.get(g.asset));
+ return `<article class="item goal">
   <div class="row between"><div class="grow"><h3 class="wrap-text">${esc(g.name)}</h3>
-  <div class="inline small"><span class="${days<0&&remain?'negative':''}">${days<0&&remain?'Срок прошёл · ':'До '}${formatDate(g.date)}</span>${mini?'':priority(g.priority)}</div></div>
+  <div class="inline small"><span>До ${formatDate(g.date)}</span>${mini?'':priority(g.priority)}</div></div>
   ${mini?'<b>'+percent(progress)+'</b>':tools('goal',g.id)}</div>
+  <div class="inline small between"><span class="wrap-text">${esc(source)}</span>${remain?`<b class="${days<0?'negative':''}">${deadline(days)}</b>`:''}</div>
   <div class="${mini?'':'goal-summary'}">
-  ${mini?'':`<div class="inline between"><b>${rub(book.value)} из ${rub(g.target)}</b><b>${percent(progress)}</b></div>`}
+  <div class="inline between"><b>${rub(value)} из ${rub(g.target)}</b>${mini?'':'<b>'+percent(progress)+'</b>'}</div>
   <div class="progress ${!remain?'complete':''}" role="progressbar" aria-label="Прогресс цели" aria-valuenow="${Math.round(progress)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${progress}%"></i></div>
-  <div class="small">${remain?'Осталось '+rub(remain):'<b class="positive">Цель достигнута</b>'}</div></div>
+  <div class="inline between small"><span>${remain?'Осталось накопить '+rub(remain):'<b class="positive">Цель достигнута</b>'}</span>
+  ${g.mode==='manual'?`<button class="link" data-action="deposit" data-id="${g.id}">${icon('plus')}Пополнить</button>`:''}</div></div>
   ${mini||!remain?'':days>0?`<div class="saving">${saving(daily,'в день')}${saving(monthly,'в месяц')}</div>`:`<div class="saving">${days?'Срок истёк. Укажите новую дату для расчёта.':'Сегодня нужно отложить '+rub(remain)}</div>`}
  </article>`;
 }
+// За неделю, три дня и сутки до срока подсветка меняется. Для закрытых задач она отключена.
 function taskRow(t,mini=false){
- const g=db.goals.find(g=>g.id===t.goal);
- return `<article class="item task row">
+ const g=db.goals.find(g=>g.id===t.goal),days=daysLeft(t.date);
+ const band=t.done||days>7?'':days<=1?'urgent':days<=3?'soon':'week';
+ return `<article class="item task row ${band}">
   <button type="button" class="check ${t.done?'active':''}" role="checkbox" aria-checked="${t.done}" aria-label="${t.done?'Вернуть в работу':'Выполнить'} · ${esc(t.name)}" data-action="toggle" data-id="${t.id}">${t.done?icon('check'):''}</button>
   <div class="grow"><b class="wrap-text ${t.done?'done':''}">${esc(t.name)}</b>
-  <div class="small inline">${mini?'':`<span class="${!t.done&&t.date<today()?'negative':''}">${t.date===today()?'Сегодня':formatDate(t.date)}</span>`}${priority(t.priority)}
+  ${t.description?`<p class="small wrap-text description">${esc(t.description)}</p>`:''}
+  <div class="small inline">${band?`<span class="deadline">${deadline(days)}</span>`:''}
+  ${mini?'':'<span>'+formatDate(t.date)+'</span>'}${priority(t.priority)}
   ${g?`<a href="#goals" class="wrap-text">${esc(g.name)}</a>`:''}</div></div>
   ${mini?'':tools('task',t.id)}</article>`;
 }
@@ -886,12 +1243,12 @@ function miniPanel(isGoal){
   ${items.length?items.slice(0,3).map(item=>isGoal?goalRow(item,true):taskRow(item,true)).join(''):empty('',isGoal?'Нет активных целей':'Нет активных задач','',`<button class="link" data-action="${action}">${icon('plus')}${cta}</button>`)}</section>`;
 }
 function overviewPage(){
- return title(snapBtn(true)+newBuy())+`<div class="stack">${metrics()}${counts()}${graphs()}<div class="duo">${miniPanel(true)}${miniPanel(false)}</div></div>`;
+ return title(snapBtn(true)+newBuy())+`<div class="stack">${metrics()}${db.operations.length?`<div class="card summary"><span>Результат продаж · <b>${signed(book.realized)}</b></span><span>Дивиденды · <b>${rub(book.dividends)}</b></span><span>Общий результат · <b class="${pnl(book.totalProfit)}">${signed(book.totalProfit)}</b></span>${arrowLink('report','Отчёт')}</div>`:''}${counts()}${graphs()}<div class="duo">${miniPanel(true)}${miniPanel(false)}</div></div>`;
 }
 function goalPage(){
- const list=[...db.goals].sort((a,b)=>Number(a.target<=book.value)-Number(b.target<=book.value)||sortDates(a,b));
+ const list=[...db.goals].sort((a,b)=>Number(a.target<=goalValue(a))-Number(b.target<=goalValue(b))||sortDates(a,b));
  return title(btn('goal','Новая цель','plus','primary'),'Мои цели')+`<div class="stack">
- ${hint('Прогресс каждой цели равен доле её суммы, которую покрывает весь портфель. Для месячного плана используется средняя длина месяца, но не больше оставшегося срока.')}
+ ${hint('Для каждой цели выберите ручное накопление, один актив или весь портфель. Ручные пополнения не меняют баланс портфеля.')}
  ${list.length?`<div class="duo">${list.map(g=>'<div class="card pad">'+goalRow(g)+'</div>').join('')}</div>`:`<div class="card">${empty('target','Целей пока нет','Укажите сумму и срок, чтобы рассчитать, сколько откладывать каждый день и месяц.',btn('goal','Создать цель','plus','light'))}</div>`}
  </div>`;
 }
@@ -902,18 +1259,89 @@ function taskPage(){
  ${tasks.length?tasks.map(t=>taskRow(t)).join(''):empty('tasks','Задач не найдено',taskFilter==='all'?'Запланируйте дело на конкретную дату. При желании свяжите его с целью.':'Попробуйте выбрать другой фильтр.',taskFilter==='all'?btn('task','Создать задачу','plus','light'):btn('tasks-filter','Показать все','','light','all'))}
  </section>`;
 }
-// Позиции и журнал покупок. Правка всей позиции отделена от правки одной операции.
+// Карточки позиций и журнал продаж и дивидендов. История хранится и после полного закрытия.
 function assetPage(){
- const rows=book.live.map(g=>[
-  `<div class="entity">${esc(g.name)}</div><small>${types[g.type]} · ${g.currency}</small>`,
-  `<div><b>${rub(g.value)}</b><small>${g.manual?'Вручную':ticker(g)?'По курсу':'По покупке'} · ${amount(g.unit/rateFor(g.currency),g.currency)}</small></div>`,
-  rub(g.cost),`<div class="${pnl(g.profit)}">${signed(g.profit)}<small class="${pnl(g.profit)}">${percent(g.profit/g.cost*100)}</small></div>`,
-  qty(g.qty),amount(g.avg,g.currency),tools('asset',g.key)
- ]);
- return title(newBuy())+`<div class="stack"><section class="card">${rows.length?
- table(['Актив','Стоимость','Вложено','Прибыль / Убыток','Количество','Ср. цена',''],rows):
- empty('layers','Активов не найдено','Добавьте первую покупку. Одинаковые активы объединятся в одну позицию.',btn('purchase','Добавить актив','plus','light'))}</section>
- ${rows.length?hint('Нажмите на карандаш, чтобы изменить название, текущую цену или отдельную покупку. При оплате другим активом его себестоимость переходит в новую позицию.'):''}</div>`;
+ const cards=book.live.map(g=>{
+  const key=esc(g.key),usd=rateFor('USD');
+  const origin=g.estimated?'Оценка по сделкам':g.manual?'Своя цена':ticker(g)?'По курсу':'Средняя цена';
+  const line=(title,value,cls='')=>`<div><small>${title}</small><b class="${cls}">${value}</b></div>`;
+  return `<article class="card pad position">
+   <div class="row between"><div class="row grow">${box('layers')}<div class="grow"><h2 class="entity">${esc(g.name)}</h2>
+   <small>${types[g.type]} · ${g.currency}</small></div></div>${tools('asset',g.key)}</div>
+   <div class="holding-grid">
+   ${line('Текущая стоимость',rub(g.value))}${line('В долларах',usd?'≈ '+amount(g.value/usd,'USD'):'Нет курса USD')}
+   ${line('Вложено',rub(g.cost))}${line('Прибыль / убыток',signed(g.profit)+(g.cost?' · '+percent(g.profit/g.cost*100):''),pnl(g.profit))}
+   ${line('Количество',qty(g.qty))}${line('Средняя цена покупки',amount(g.avg,g.currency))}
+   ${line('Цена за ед. · '+origin,amount(g.unit/g.fx,g.currency))}${line('Дивиденды',rub(g.dividends),g.dividends?'positive':'')}
+   </div>
+   <div class="trade-links inline">
+    <button class="btn light" data-action="add-to" data-id="${key}" title="Добавить покупку">${icon('plus')}Купить ещё</button>
+    ${btn('sell','Продать','sell','',g.key)}${btn('dividend','Дивиденды','coins','',g.key)}
+   </div></article>`;
+ }).join('');
+ const list=cards?`<div class="duo">${cards}</div>`:`<div class="card">${empty('layers','Активов не найдено','Добавьте покупку, чтобы открыть позицию.',btn('purchase','Добавить актив','plus','light'))}</div>`;
+ return title(newBuy())+`<div class="stack"><div class="inline between">${tabs('asset-view',{open:'Позиции',journal:'Продажи и дивиденды'},assetView)}<small>Позиций · ${book.live.length}</small></div>
+ ${assetView==='journal'?tradeJournal():list}</div>`;
+}
+function resultSummary(){
+ const item=(label,value)=>`<div><small>${label}</small><h2 class="${pnl(value)}">${signed(value)}</h2></div>`;
+ return `<section class="card pad stack"><h2>Результат за всё время</h2><div class="result-grid">
+ ${item('Открытые позиции',book.profit)}${item('Результат продаж',book.realized)}${item('Дивиденды',book.dividends)}${item('Итого',book.totalProfit)}</div>
+ <small>Всего продано на ${rub(book.proceeds)}. Результат продаж равен выручке за вычетом себестоимости проданных единиц.</small></section>`;
+}
+function tradeJournal(){
+ const rows=[...db.operations].sort((a,b)=>eventOrder(b,a)).map(op=>{
+  const g=book.groups.get(op.asset),d=book.details.get(op.id),sale=op.kind==='sale';
+  return [`<div class="entity">${esc(g.name)}</div><small>${sale?'Продажа · '+qty(op.qty)+' ед.':'Дивиденды'}</small><div class="note">${esc(op.note)}</div>`,
+   formatDate(op.date),`<div>${amount(op.amount,op.currency)}<small>${rub(d.total)}</small></div>`,
+   sale?rub(d.basis):'—',`<b class="${pnl(d.gain)}">${signed(d.gain)}</b>`,op.keep?'В портфель':'Выведено',tools('operation',op.id)];
+ });
+ return resultSummary()+`<section class="card">${rows.length?table(['Операция','Дата','Сумма','Себестоимость','Результат','Зачисление',''],rows):
+ empty('coins','Пока нет продаж и дивидендов','Откройте позицию и выберите операцию.',btn('asset-view','К позициям','','light','open'))}</section>`;
+}
+// Для продажи можно ввести общую выручку либо цену за единицу. В базу попадает сумма сделки.
+function tradeForm(kind,key,id){
+ const old=db.operations.find(x=>x.id===id);
+ const g=book.groups.get(key),sale=kind==='sale';
+ const available=g.qty+(old?.qty||0),currency=old?.currency??g.currency;
+ const initialRate=old?.rate??rateFor(currency)??'';
+ const header=`<div class="full row">${box(sale?'sell':'coins')}<div class="grow"><h3 class="entity">${esc(g.name)}</h3><small>${types[g.type]} · ${qty(g.qty)} ед. в портфеле</small></div></div>`;
+ openForm(old?'Изменить операцию':sale?'Продать актив':'Добавить дивиденды',header+
+  (sale?field('Количество',decimal('qty',old?.qty??available))+field('Указать',select('unitMode',{total:'Всю сумму продажи',unit:'Цену за единицу'})):'')+
+  field('<span id="trade-label">'+(sale?'Сумма продажи':'Сумма дивидендов')+'</span>',decimal('amount',old?.amount??''))+
+  field('Валюта',select('currency',Object.fromEntries(Object.keys(currencies).map(k=>[k,k])),currency))+
+  field('Курс за единицу валюты, ₽',decimal('rate',initialRate,true,'Укажите курс'))+field('Дата',dateInput(old?.date,true))+
+  field('Куда зачислить',select('keep',{no:'Вывести из портфеля',yes:'Оставить в портфеле'},old?.keep?'yes':'no'),true)+
+  '<p class="small" id="trade-preview"></p>'+noteBox('note',old?.note),
+  old?'Сохранить':sale?'Продать':'Добавить дивиденды',f=>{
+   const units=sale?readNum(f.qty,'Количество'):0;
+   const total=readNum(f.amount,'Сумма')*(sale&&f.unitMode==='unit'?units:1);
+   const rate=readNum(f.rate,'Курс');
+   const op={id:old?.id||uid(),asset:key,kind,date:f.date,currency:f.currency,amount:total,qty:units,rate,keep:f.keep==='yes',note:f.note.trim()};
+   return update(next=>{
+    op.order=old?.order??nextOrder(next);
+    if(old)next.operations[next.operations.findIndex(x=>x.id===id)]=op;else next.operations.push(op);
+    prunePrices(next);
+   },sale?'Продажа записана':'Дивиденды записаны');
+  });
+ let manualRate=!!old;
+ function preview(e){
+  const changed=e?.target.name,c=input('currency').value;
+  if(changed==='rate')manualRate=true;
+  if(changed==='currency')manualRate=false;
+  if(!manualRate&&(changed==='currency'||changed==='date')){
+   input('rate').value=c==='RUB'?1:input('date').value===today()?rateFor(c)??'':'';
+  }
+  input('rate').readOnly=c==='RUB';
+  const perUnit=sale&&input('unitMode').value==='unit';
+  if(sale)$('trade-label').textContent=perUnit?'Цена за единицу':'Сумма продажи';
+  const n=parseNum(input('amount').value)*(perUnit?parseNum(input('qty').value):1);
+  const total=n*parseNum(input('rate').value);
+  $('trade-preview').textContent=(positive(total)?'К зачислению '+amount(n,c)+' · '+rub(total)+'. ':'')+
+   (input('keep').value==='yes'?'Деньги поступят на позицию '+c+' в валюте выплаты.':'Поступление попадёт в отчёт без увеличения баланса портфеля.');
+ }
+ for(const el of $('fields').querySelectorAll('input,select'))el.oninput=preview;
+ preview();
 }
 const options=(items,current='')=>Object.entries(items).map(([k,v])=>`<option value="${esc(k)}" ${k===current?'selected':''}>${esc(v)}</option>`).join('');
 function historyPage(){
@@ -947,32 +1375,158 @@ function snapshotPage(){
 }
 function reportPage(){
  if(!db.snapshots.length&&!db.purchases.length)return title()+`<section class="card">${empty('report','Добавьте данные для формирования отчёта','Отчёт покажет стоимость, доходность и состав портфеля.',newBuy())}</section>`;
- return title()+`<div class="stack">${metrics()}${graphs()}${hint('На первое число месяца показан последний доступный снапшот, до первой фиксации — сумма взносов. Наведите на точку, чтобы увидеть источник. Изменение в таблице считается от предыдущей фиксации.')}
+ return title()+`<div class="stack">${metrics()}${db.operations.length?resultSummary():''}${graphs()}${hint('На первое число месяца показан последний доступный снапшот, до первой фиксации — сумма взносов. Наведите на точку, чтобы увидеть источник. Изменение в таблице считается от предыдущей фиксации.')}
  <section class="card"><div class="pad"><h2>Динамика по снапшотам</h2></div>${snapshotList(true)}</section></div>`;
 }
+// Личный доход ведётся отдельно от движения денег внутри инвестиционного портфеля.
+const monthsRu=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const compactRub=n=>n>=1e6?numeric(n/1e6,1)+' млн':n>=1000?numeric(n/1000,1)+' тыс.':rub(n);
+function incomePage(){
+ const currentYear=today().slice(0,4);
+ const years=[...new Set([currentYear,incomeYear,...db.incomes.map(r=>r.date.slice(0,4))])].sort().reverse();
+ const records=db.incomes.filter(x=>x.date.startsWith(incomeYear+'-'));
+ const monthly=monthsRu.map((name,i)=>{
+  const id=String(i+1).padStart(2,'0');
+  const list=records.filter(x=>x.date.slice(5,7)===id);
+  return {name,id,count:list.length,sum:kopecks(list.reduce((a,x)=>a+x.amount,0))};
+ });
+ const total=monthly.reduce((s,m)=>s+m.sum,0),count=monthly.filter(m=>m.count).length;
+ const calendar=incomeYear===currentYear?Number(today().slice(5,7)):12;
+ const max=Math.max(1,...monthly.map(m=>m.sum));
+ const shown=records.filter(p=>incomeMonth==='all'||p.date.slice(5,7)===incomeMonth).reverse().sort((a,b)=>sortDates(b,a));
+ const rows=shown.map(p=>[formatDate(p.date,true),`<div class="note">${esc(p.note||'Без описания')}</div>`,`<b class="positive">${rub(p.amount)}</b>`,tools('income',p.id)]);
+ const overview=(label,value,details)=>`<div><small>${label}</small><h2>${rub(value)}</h2><small>${details}</small></div>`;
+ return title(btn('income','Поступление','plus','primary'))+`<div class="stack">
+ <section class="card pad stack"><div class="panel-title"><h2>Доход по месяцам</h2>
+ <select id="income-year" aria-label="Год">${years.map(y=>`<option ${y===incomeYear?'selected':''}>${y}</option>`).join('')}</select></div>
+ <div class="trio earnings">
+ ${overview('Всего за '+incomeYear+' год',total,'Поступлений · '+records.length)}
+ ${overview('В среднем за месяц',total/calendar,'С января · месяцев '+calendar)}
+ ${overview('Среднее за месяцы с доходом',count?total/count:0,'Месяцев с поступлениями · '+count)}</div>
+ <div class="months">${monthly.map(m=>`<button class="month ${incomeMonth===m.id?'chosen':''}" data-action="month" data-id="${m.id}" aria-label="${m.name} · ${rub(m.sum)}" aria-pressed="${m.id===incomeMonth}" title="${m.name} · ${rub(m.sum)}">
+ <span>${m.name.slice(0,3)}</span><span class="month-track"><i style="height:${m.sum?Math.max(4,m.sum/max*100):0}%"></i></span><b class="month-total">${m.sum?rub(m.sum):'—'}</b><b class="month-short">${m.sum?compactRub(m.sum):'—'}</b></button>`).join('')}</div>
+ <small>Нажмите на месяц, чтобы увидеть поступления. ${calendar===12?'Среднее за год рассчитывается за все 12 месяцев.':'Среднее за год учитывает все месяцы с января по текущий, включая месяцы без поступлений.'}</small></section>
+ <section class="card"><div class="pad panel-title"><h2>${incomeMonth==='all'?'Все поступления':monthsRu[Number(incomeMonth)-1]+' · '+rub(monthly[Number(incomeMonth)-1].sum)}</h2>
+ ${incomeMonth==='all'?'':btn('month','Весь год','','light','all')}</div>
+ ${rows.length?table(['Дата','Описание','Сумма',''],rows):empty('income','Поступлений пока нет','Укажите сумму и дату первого поступления.',btn('income','Добавить поступление','plus','light'))}</section></div>`;
+}
+function incomeForm(id){
+ const old=db.incomes.find(x=>x.id===id);
+ const period=incomeMonth==='all'?incomeYear+'-'+(incomeYear===today().slice(0,4)?today().slice(5,7):'01'):incomeYear+'-'+incomeMonth;
+ const date=period===today().slice(0,7)||period>today().slice(0,7)?today():period+'-01';
+ openForm(old?'Изменить поступление':'Новое поступление',
+ field('Сумма, ₽',decimal('amount',old?.amount??''),true)+field('Дата поступления',dateInput(old?.date||date,true),true)+noteBox('note',old?.note),
+ 'Сохранить',async f=>{
+  const record={id:old?.id||uid(),date:f.date,amount:kopecks(readNum(f.amount,'Сумма')),note:f.note.trim()};
+  await update(next=>{
+   if(old)next.incomes[next.incomes.findIndex(r=>r.id===id)]=record;
+   else next.incomes.push(record);
+  },'Поступление сохранено');
+  incomeYear=record.date.slice(0,4);
+  if(incomeMonth!=='all')incomeMonth=record.date.slice(5,7);
+  render();
+ },{compact:true});
+}
+// Локальный калькулятор. Разбираем арифметику с приоритетом операций, не исполняя строки как JS.
+let expression='',answer='',convertAmount='1',fromCode='USD',toCode='RUB';
+function calculate(raw){
+ const str=raw.replace(/\s/g,'').replaceAll(',','.').replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-');
+ let i=0;
+ const invalid='Проверьте выражение.';
+ assert(str.length&&str.length<=160,invalid);
+ function factor(){
+  if(str[i]==='-'){i++;return -factor()}
+  if(str[i]==='+'){i++;return factor()}
+  let v;
+  if(str[i]==='('){i++;v=sum();assert(str[i++]===')',invalid)}
+  else{
+   const match=str.slice(i).match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
+   assert(match,invalid);i+=match[0].length;v=Number(match[0]);
+  }
+  if(str[i]==='%'){i++;v/=100}
+  return v;
+ }
+ function product(){
+  let v=factor();
+  while(str[i]==='*'||str[i]==='/'){
+   const sign=str[i++],b=factor();
+   assert(sign!=='/'||b!==0,'На ноль делить нельзя.');
+   v=sign==='*'?v*b:v/b;
+  }
+  return v;
+ }
+ function sum(){
+  let v=product();
+  while(str[i]==='+'||str[i]==='-'){const sign=str[i++],b=product();v+=sign==='+'?b:-b}
+  return v;
+ }
+ const res=sum();assert(i===str.length&&Number.isFinite(res),invalid);
+ return Number(res.toPrecision(14));
+}
+function calculatorPage(){
+ const keys=['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','−','0',',','%','+'];
+ const names=Object.fromEntries(Object.keys(currencies).map(c=>[c,c]));
+ return title()+`<div class="duo calc-panels"><section class="card pad stack">
+ <div class="row">${box('calc')}<h2>Вычисления</h2></div>
+ <div class="calc-screen"><input id="expression" aria-label="Выражение" placeholder="0" maxlength="160" value="${esc(expression)}" autocomplete="off">
+ <output aria-live="polite" id="calc-answer">${esc(answer)}</output></div>
+ <div class="keypad">${keys.map(k=>`<button data-action="key" data-id="${k}" class="${/^\d$/.test(k)?'':'symbol'}">${k}</button>`).join('')}</div>
+ ${btn('key','Вычислить  =','','primary','=')}<small>Клавиша Enter вычисляет результат. Знак % делит число на 100.</small></section>
+ <section class="card pad stack"><div class="row">${box('swap','green')}<h2>Конвертер валют</h2></div>
+ ${field('Сумма',`<input id="convert-amount" value="${esc(convertAmount)}" inputmode="decimal" maxlength="40">`)}
+ <div class="exchange">${field('Из',`<select id="from-code">${options(names,fromCode)}</select>`)}
+ ${square('swap','swap','Поменять валюты')}${field('В',`<select id="to-code">${options(names,toCode)}</select>`)}</div>
+ <div class="conversion"><small>Получится</small><h2 id="converted" aria-live="polite"></h2><p class="small" id="cross"></p></div>
+ <div class="inline between">${btn('rates','Курсы валют','coins','light')}${btn('use-result','Взять результат','arrow')}</div>
+ <small>Для конвертации используются те же курсы, что и для портфеля. Криптовалюты пересчитываются через USD.</small></section></div>`;
+}
+function convert(){
+ const usd=c=>c==='USD'?1:db.rates[c]?.value;
+ const dollarPair=[fromCode,toCode].every(c=>c==='USD'||cryptoCodes.includes(c));
+ const quote=dollarPair?usd:rateFor;
+ const a=quote(fromCode),b=quote(toCode),k=fromCode===toCode?1:(a&&b?a/b:null);
+ const n=parseNum(convertAmount);
+ $('converted').textContent=!k?'Нет курса':!convertAmount.trim()||!Number.isFinite(n*k)||n<0?'Проверьте сумму':qty(n*k)+' '+toCode;
+ $('cross').textContent=k?'1 '+fromCode+' = '+qty(k)+' '+toCode:'Обновите котировки или укажите их вручную.';
+}
+function calcKey(k){
+ if(k==='='){
+  try{answer=String(calculate(expression)).replace('.',',')}catch(e){answer=e.message}
+ }else if(k==='C'){expression=answer=''}
+ else if(k==='⌫'){expression=expression.slice(0,-1);answer=''}
+ else{
+  if(answer&&Number.isFinite(parseNum(answer)))expression=/^[+−×÷%]$/.test(k)?answer:'';
+  expression=(expression+k).slice(0,160);answer='';
+ }
+ $('expression').value=expression;$('calc-answer').textContent=answer;
+}
 function dataPage(){
- let bytes=0;
- try{bytes=new Blob([localStorage.getItem(KEY)||'']).size}catch{}
+ const bytes=new Blob([JSON.stringify(db)]).size;
  const row=(ic,cls,name,desc,button)=>`<div class="data-action">${box(ic,cls)}<div class="grow"><h3>${name}</h3><p>${desc}</p></div>${button}</div>`;
  return title()+`<div class="stack"><section class="card pad help"><h2>Где хранятся данные</h2>
- <p>Все записи находятся в localStorage браузера под ключом <code>financeTracker</code>.</p>
+ <p>Записи хранятся на этом устройстве в базе IndexedDB <code>financeTracker</code>. Старые данные переносятся автоматически при первом открытии обновлённого файла.</p>
  <p><b>Важно.</b> Данные привязаны к браузеру и к файлу или домену. Перед переносом файла, сменой браузера или очисткой его истории скачайте резервную копию. В приватном режиме данные могут исчезнуть при закрытии окна.</p></section>
  <section class="card"><div class="pad">
  ${row('download','','Резервная копия','Скачать JSON со всеми записями, настройками и сохранёнными курсами.',btn('export','Резервная копия (экспорт)','download','primary'))}
- ${row('upload','blue','Восстановление','Выбрать JSON и заменить текущие данные после подтверждения.',btn('import','Восстановление (импорт)','upload'))}
+ ${row('upload','blue','Перенос из резервной копии','Файл JSON старой или новой версии будет проверен и преобразован в записи базы. Замена данных требует подтверждения.',btn('import','Конвертировать JSON в базу','upload'))}
  ${row('trash','red','Очистка данных','Удалить все записи Финтрек в этом браузере.',btn('clear','Очистка','trash','negative'))}</div>
- <div class="summary"><span>Активов: <b>${book.live.length}</b></span><span>Целей: <b>${db.goals.length}</b></span><span>Задач: <b>${db.tasks.length}</b></span><span>Снапшотов: <b>${db.snapshots.length}</b></span><span>Размер: <b>${numeric(bytes)} Б</b></span></div>
+ <div class="summary"><span>Активов: <b>${book.live.length}</b></span><span>Целей: <b>${db.goals.length}</b></span><span>Задач: <b>${db.tasks.length}</b></span><span>Снапшотов: <b>${db.snapshots.length}</b></span><span>Поступлений: <b>${db.incomes.length}</b></span><span>Продаж и дивидендов: <b>${db.operations.length}</b></span><span>Объём записей: <b>${numeric(bytes)} Б</b></span></div>
  </section></div>`;
 }
 // Отрисовка меняет только содержимое раздела, не затрагивая открытую форму.
-const views={overview:overviewPage,assets:assetPage,history:historyPage,snapshots:snapshotPage,goals:goalPage,tasks:taskPage,report:reportPage,data:dataPage};
+const views={overview:overviewPage,assets:assetPage,history:historyPage,snapshots:snapshotPage,goals:goalPage,tasks:taskPage,income:incomePage,calculator:calculatorPage,report:reportPage,data:dataPage};
 function render(){
  document.documentElement.dataset.theme=db.theme;
  document.title=pages[page][0]+' — Финтрек';
  document.querySelectorAll('.nav-item').forEach(a=>{if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.querySelectorAll('#themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===db.theme));
  renderRates();plotObserver?.disconnect();
+ const active=document.activeElement,caret=page==='calculator'&&active?.tagName==='INPUT'?active.selectionStart:null;
  $('main').innerHTML=views[page]();
+ if(page==='calculator'){
+  convert();
+  if(caret!=null&&$(active.id)){$(active.id).focus();$(active.id).setSelectionRange(caret,caret)}
+ }
  if($('plot')){
   drawPlot();plotObserver=new ResizeObserver(drawPlot);plotObserver.observe($('plot'));
  }
@@ -1016,13 +1570,18 @@ function openForm(heading,fields,saveText,onSubmit,{danger=false,compact=false}=
 function confirmAction(title,message,action,go){
  openForm(title,`<p class="help wrap-text">${esc(message)}</p>`,action,go,{danger:true,compact:true});
 }
-$('form').addEventListener('submit',event=>{
+$('form').addEventListener('submit',async event=>{
  event.preventDefault();
+ const button=$('footer').querySelector('[type=submit]');
+ if(!button||button.disabled)return;
+ const handler=submitHandler;
+ button.disabled=true;
  try{
-  if(submitHandler?.(Object.fromEntries(new FormData(event.currentTarget)))!==false)$('modal').close();
+  const outcome=await handler?.(Object.fromEntries(new FormData(event.currentTarget)));
+  if(outcome!==false&&handler===submitHandler)$('modal').close();
  }catch(e){
   $('error').textContent=e.message;$('error').hidden=false;$('error').scrollIntoView({block:'nearest'});
- }
+ }finally{button.disabled=false}
 });
 $('form').addEventListener('input',()=>{$('error').hidden=true});
 $('modal').addEventListener('click',e=>{
@@ -1031,9 +1590,11 @@ $('modal').addEventListener('click',e=>{
 });
 // Форма покупки. Прямой платёж в валюте источника списывает ровно введённую сумму.
 // Для прочих пар предлагается пересчёт по цене источника. Можно указать фактическое списание.
-function purchaseForm(id){
+function purchaseForm(id,assetKey=''){
+ const selected=book.groups.get(assetKey);
  const old=db.purchases.find(p=>p.id===id),edit=!!old;
  const p=old||{type:'',name:'',currency:'RUB',amount:'',rate:1,date:today(),qty:'',note:'',source:'',debit:''};
+ if(selected)Object.assign(p,{name:selected.name,type:selected.type,currency:selected.currency,rate:rateFor(selected.currency)??''});
  const sources={'':'Новые средства'};
  for(const g of book.groups.values()){
   if(g.qty||old?.source===g.key)sources[g.key]=labelOf(g)+' · '+qty(g.qty)+' ед.';
@@ -1052,30 +1613,37 @@ function purchaseForm(id){
   '<p class="small" id="calculation"></p>'+
   hint('💡 Если актив с таким же названием, типом и валютой уже существует — покупка добавится в него');
  openForm(edit?'Редактировать покупку':'Добавить покупку',body,edit?'Сохранить':'Добавить покупку',f=>{
-  const next=clone(db),name=f.name.trim();
+  const name=f.name.trim();
   assert(name,'Введите название актива.');
-  const entry={id:old?.id||uid(),name,type:f.type,currency:f.currency,
+  return update(next=>{
+   const entry={id:old?.id||uid(),order:old?.order??nextOrder(next),name,type:f.type,currency:f.currency,
    amount:readNum(f.amount,'Сумма покупки'),rate:readNum(f.rate,'Курс покупки'),
    qty:readNum(f.qty.trim()||input('qty').placeholder,'Количество'),date:f.date,note:f.note.trim(),
    source:f.source,debit:f.source?readNum(f.debit.trim()||input('debit').placeholder,'Списать с актива'):0};
-  const key=keyOf(entry);
-  if(edit)next.purchases[next.purchases.findIndex(t=>t.id===id)]=entry;
-  else next.purchases.push(entry);
-  if(f.price.trim())next.prices[key]=readNum(f.price,'Текущая цена');
-  else delete next.prices[key];
-  prunePrices(next);
-  commit(next,edit?'Покупка изменена':'Покупка добавлена');
+   const key=keyOf(entry);
+   if(edit)next.purchases[next.purchases.findIndex(t=>t.id===id)]=entry;
+   else next.purchases.push(entry);
+   if(f.price.trim())next.prices[key]=readNum(f.price,'Текущая цена');
+   else delete next.prices[key];
+   prunePrices(next);
+  },edit?'Покупка изменена':'Покупка добавлена');
  });
  let priceKey='',rateManual=edit,debitManual=false;
- const setRate=()=>{input('rate').value=decimalString(rateFor(input('currency').value));rateManual=false};
+ const setRate=()=>{
+  const c=input('currency').value,dated=input('date').value!==today();
+  const value=dated&&c!=='RUB'?null:rateFor(c);
+  input('rate').value=value?decimalString(value):'';
+  input('rate').placeholder='Введите курс';
+  rateManual=false;
+ };
  function syncForm(e){
   const changed=e?.target?.name;
   const src=book.groups.get(input('source').value);
   if(changed==='source'){
    input('debit').value='';debitManual=false;
-   if(src&&ticker(src)){input('currency').value=ticker(src);setRate()}
+   if(src&&ticker(src)&&!selected){input('currency').value=ticker(src);setRate()}
   }
-  if(changed==='currency')setRate();
+  if(changed==='currency'||(changed==='date'&&!rateManual))setRate();
   if(changed==='rate')rateManual=true;
   if(changed==='debit')debitManual=!!input('debit').value.trim();
   if(!debitManual&&['amount','currency','rate'].includes(changed))input('debit').value='';
@@ -1092,8 +1660,13 @@ function purchaseForm(id){
   $('currency-tag').textContent=$('price-tag').textContent=currencies[currency];$('fx-tag').textContent=currency;
   input('rate').readOnly=currency==='RUB';
   const rubTotal=total*rate;
-  const estimated=symbol&&positive(rubTotal)?(symbol===currency?total:rubTotal/rateFor(symbol)):1;
-  input('qty').placeholder=decimalString(estimated);
+  // Если BTC или TON покупаются за доллары, курс рубля не влияет на количество монет.
+  const sameUnit=symbol===currency,isPast=input('date').value!==today();
+  const quote=currency==='USD'&&cryptoCodes.includes(symbol)?db.rates[symbol]?.value:null;
+  const spot=symbol?rateFor(symbol):null;
+  const estimated=!symbol?1:sameUnit?total:isPast?null:quote?total/quote:spot?rubTotal/spot:null;
+  input('qty').required=!!symbol&&!positive(estimated);
+  input('qty').placeholder=positive(estimated)?decimalString(estimated):'Введите количество';
   input('debit').closest('label').hidden=!src;
   if(src){
    const spent=ticker(src)===currency?total:rubTotal/src.unit;
@@ -1101,10 +1674,13 @@ function purchaseForm(id){
    $('available').textContent='Остаток сейчас · '+qty(src.qty)+' ед. '+src.name+'. Можно указать точное количество.';
   }
   const preview=positive(rubTotal)?'Сумма '+rub(rubTotal)+'. ':'';
-  const auto=(!input('qty').value&&symbol)?'Количество рассчитано по текущему курсу. ':'';
-  const needsSample=c=>c&&c!=='RUB'&&(!db.rates[c]||(['TON','BTC'].includes(c)&&!db.rates.USD));
-  const sample=(!rateManual&&needsSample(currency))||(!input('price').value&&needsSample(symbol));
-  $('calculation').textContent=preview+auto+(sample?'Используется пример курса. Проверьте значения перед сохранением.':'Без текущей цены используем курс актива или цену последней покупки.');
+  const auto=!input('qty').value&&symbol&&!sameUnit&&positive(estimated);
+  const help=!rate?'Укажите фактический курс в рублях на дату сделки.':
+   input('qty').required&&!input('qty').value?'Укажите фактическое количество актива по сделке.':
+   auto?'Количество рассчитано по котировке. Можно указать точное количество.':
+   symbol&&!spot?'Котировка недоступна. До обновления используем данные покупки.':
+   'Без текущей цены используем курс актива или среднюю цену покупки.';
+  $('calculation').textContent=preview+help;
  }
  const refreshPreview=()=>{if(!rateManual)setRate();syncForm()};
  $('fields').oninput=syncForm;syncForm();
@@ -1117,42 +1693,78 @@ function purchaseForm(id){
 // Удаляем только те индивидуальные цены, для которых больше нет истории.
 function prunePrices(next){
  const keys=new Set(next.purchases.map(keyOf));
+ for(const op of next.operations)if(op.keep)keys.add(keyOf(payoutAsset(op.currency)));
  for(const k of Object.keys(next.prices))if(!keys.has(k))delete next.prices[k];
 }
 function assetForm(key){
  const g=book.groups.get(key);
  openForm('Редактировать актив',
-  field('Название актива',textInput('name',g.name),true)+
+  field('Название актива',textInput('name',g.name),true,g.receipts.length?'Денежная позиция связана с зачислениями. Измените их в разделе «Продажи и дивиденды».':'')+
   field('Текущая цена одной единицы, '+g.currency,decimal('price',db.prices[key]??'',false,'Автоматически'),true,
-   'Оставьте поле пустым для оценки по курсу или последней покупке.')+
+   'Оставьте поле пустым для оценки по курсу или средней цене покупки.')+
   `<h3 class="full">Покупки · ${g.rows.length}</h3><div class="list-edit full">${g.rows.slice().reverse().map(p=>`<div class="row between"><div class="grow">${formatDate(p.date)} · ${amount(p.amount,p.currency)}<br><small>${qty(p.qty)} ед.</small></div>${tools('purchase',p.id)}</div>`).join('')}</div>`+
   hint('Чтобы изменить количество, дату, тип или валюту, отредактируйте соответствующую покупку.'),
   'Сохранить',f=>update(next=>{
    const name=f.name.trim();assert(name,'Введите название.');
    const newKey=keyOf({...g,name});
    assert(newKey===key||!book.groups.has(newKey),'Такая позиция уже есть. Измените название или отредактируйте отдельные покупки.');
+   assert(!g.receipts.length||name===g.name,'Позицию с зачислениями нельзя переименовать.');
+   for(const op of next.operations)if(op.asset===key)op.asset=newKey;
+   for(const goal of next.goals)if(goal.asset===key)goal.asset=newKey;
    for(const p of next.purchases){if(keyOf(p)===key)p.name=name;if(p.source===key)p.source=newKey}
    delete next.prices[key];if(f.price.trim())next.prices[newKey]=readNum(f.price,'Текущая цена');
   },'Актив обновлён'),{compact:true});
 }
-// Диалоги создания целей и задач. При удалении цели сохраняем её задачи.
+// Редактирование источника накоплений не меняет ручной баланс и другие цели.
+const noteBox=(key,txt='')=>field('Описание',`<textarea name="${key}" rows="3" maxlength="600" placeholder="Необязательно">${esc(txt)}</textarea>`,true);
 function planForm(kind,id){
  const goal=kind==='goal',collection=goal?'goals':'tasks',old=db[collection].find(item=>item.id===id);
- const p=old||{name:'',target:'',priority:'normal',goal:'',date:today()};
+ const p=old||{name:'',target:'',priority:'normal',goal:'',date:today(),mode:'manual',saved:0};
  const list={'':'Без привязки',...Object.fromEntries(db.goals.map(g=>[g.id,g.name]))};
+ const sources={'':'Выберите актив',...Object.fromEntries([...book.groups.values()].filter(g=>g.qty>0||p.asset===g.key).map(g=>[g.key,labelOf(g)+' · '+rub(g.value)]))};
+ const fields=goal?field('Целевая сумма, ₽',decimal('target',p.target),true)+
+  field('Как считать накопления',select('mode',{manual:'Вручную',asset:'По стоимости актива',portfolio:'Весь портфель'},p.mode),true)+
+  field('Уже накоплено, ₽',decimal('saved',p.saved),true)+
+  field('Связанный актив',select('asset',sources,p.asset),true,Object.keys(sources).length===1?'Сначала добавьте актив в портфель.':'')+
+  '<p id="goal-preview" class="small"></p>':noteBox('description',p.description);
  openForm(old?(goal?'Редактировать цель':'Редактировать задачу'):(goal?'Новая цель':'Новая задача'),
-  field('Название',textInput('name',p.name,goal?'Например, первый взнос':'Например, пополнить счёт'),true)+
-  (goal?field('Целевая сумма, ₽',decimal('target',p.target),true):'')+
+  field('Название',textInput('name',p.name,goal?'Например, первый взнос':'Например, пополнить счёт'),true)+fields+
   field(goal?'Срок':'Дата',dateInput(p.date))+field('Приоритет',select('priority',priorities,p.priority))+
   (goal?'':field('Связанная цель',select('goal',list,p.goal,false),true)),
   old?'Сохранить':goal?'Создать цель':'Добавить задачу',f=>update(next=>{
    const row={id:old?.id||uid(),name:f.name.trim(),date:f.date,priority:f.priority};
-   if(goal)row.target=kopecks(readNum(f.target,'Целевая сумма'));
-   else{row.goal=f.goal;row.done=old?.done??false}
+   if(goal){
+    row.target=kopecks(readNum(f.target,'Целевая сумма'));
+    row.mode=f.mode;row.asset=f.mode==='asset'?f.asset:'';
+    row.saved=f.mode==='manual'?(parseNum(f.saved)===0?0:kopecks(readNum(f.saved,'Уже накоплено'))):p.saved;
+   }else{row.goal=f.goal;row.done=old?.done??false;row.description=f.description.trim()}
    if(old)next[collection][next[collection].findIndex(t=>t.id===id)]=row;
    else next[collection].push(row);
    if(!goal&&!old)taskFilter='all';
   },old?'Изменения сохранены':goal?'Цель создана':'Задача добавлена'),{compact:true});
+ if(goal){
+  const preview=()=>{
+   const mode=input('mode').value;
+   for(const field of ['saved','asset']){
+    const show=mode===(field==='saved'?'manual':'asset');
+    input(field).disabled=!show;input(field).closest('label').hidden=!show;
+   }
+   const selected=book.groups.get(input('asset').value);
+   $('goal-preview').hidden=mode==='manual'||(mode==='asset'&&!selected);
+   $('goal-preview').textContent='Сейчас накоплено '+rub(mode==='portfolio'?book.value:selected?.value||0);
+  };
+  input('mode').onchange=input('asset').onchange=preview;preview();
+ }
+}
+function depositForm(id){
+ const g=db.goals.find(g=>g.id===id);
+ openForm('Пополнить цель',`<p class="wrap-text"><b>${esc(g.name)}</b> · ${rub(g.saved)} из ${rub(g.target)}</p>`+
+  field('Сумма пополнения, ₽',decimal('amount'),true),'Пополнить',f=>update(next=>{
+   const target=next.goals.find(row=>row.id===id);
+   assert(target?.mode==='manual','Изменился способ расчёта цели.');
+   const n=kopecks(readNum(f.amount,'Сумма'));assert(n>=.01,'Минимальная сумма — 0,01 ₽.');
+   target.saved=kopecks(target.saved+n);
+  },'Накопления обновлены'),{compact:true});
 }
 function snapshotForm(){
  openForm('Зафиксировать капитал',
@@ -1167,13 +1779,15 @@ function snapshotForm(){
     confirmAction('Заменить снапшот?','Снимок за '+formatDate(f.date)+' уже существует. Новая сумма составит '+rub(record.value)+'.','Заменить',save);
     return false;
    }
-   save();
+   return save();
   },{compact:true});
 }
 function removeItem(kind,id){
- const names={purchase:'покупку',asset:'актив',snapshot:'снапшот',goal:'цель',task:'задачу'};
- const coll={purchase:'purchases',snapshot:'snapshots',goal:'goals',task:'tasks'}[kind];
+ const names={operation:'операцию',income:'поступление',purchase:'покупку',asset:'актив',snapshot:'снапшот',goal:'цель',task:'задачу'};
+ const coll={operation:'operations',income:'incomes',purchase:'purchases',snapshot:'snapshots',goal:'goals',task:'tasks'}[kind];
  const row=kind==='asset'?book.groups.get(id):db[coll].find(t=>t.id===id);
+ if(kind==='asset'&&row.receipts.length)return toast('Для удаления денежной позиции сначала измените её зачисления в журнале.');
+ if(kind==='asset'&&db.operations.some(op=>op.asset===id))return toast('Сначала удалите связанные продажи и дивиденды в журнале.');
  const msg=kind==='asset'?'Будут удалены все покупки этой позиции.':kind==='goal'?'Связанные задачи сохранятся без привязки к цели.':'Отменить удаление нельзя.';
  confirmAction('Удалить '+names[kind]+'?',(row.name||formatDate(row.date))+'. '+msg,'Удалить',()=>update(next=>{
   if(kind==='asset')next.purchases=next.purchases.filter(p=>keyOf(p)!==id);
@@ -1188,26 +1802,26 @@ function ratesInfo(){
  const list=['USD','TON','BTC','EUR','CNY'];
  const rows=list.map(c=>{
   const q=db.rates[c],pair=c+'/'+(['TON','BTC'].includes(c)?'USD':'RUB');
-  const status=q?(q.manual?'Вручную · ':'')+formatDate(iso(new Date(q.at)))+' · '+time(q.at):'Пример курса';
-  return `<label class="rate-field full"><span><b>${pair}</b><small>${status}</small></span>${decimal(c,'',false,qty(q?.value??example[c]))}</label>`;
+  return `<label class="rate-field full"><span><b>${pair}</b><small>${esc(quoteInfo(c))}</small></span>${decimal(c,'',false,q?quoteValue(c):'Введите курс')}</label>`;
  }).join('');
  openForm('Курсы валют',rows+
-  hint('Источники — ЦБ РФ через CBR-XML-Daily и CoinGecko. При сбое сервиса используем сохранённый курс или пример. Примеры влияют на оценку портфеля.')+
-  '<p class="small">Заполните только те поля, которые хотите изменить. При следующем успешном обновлении данные источника заменят введённый курс.</p>',
+  hint('Рубли — по действующему курсу ЦБ РФ через CBR-XML-Daily. Резервный источник — <a class="link" href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a>. Для криптовалют используем CoinGecko или Coinbase. При сбое остаются последние сохранённые значения.')+
+  '<p class="small">Заполните только нужные поля. Ручной курс сохранится до следующего успешного обновления кнопкой или перезагрузки страницы.</p>',
   'Сохранить',f=>{
    const changes=list.filter(c=>f[c].trim());
    if(!changes.length)return;
-   const next=clone(db),at=Date.now();
+   const at=Date.now();
+   return update(next=>{
    for(const c of changes)next.rates[c]={value:readNum(f[c],c),at,manual:true};
    // Если запрос ещё идёт, его ответ не должен отменить ручную правку.
    syncId++;syncing=false;
-   commit(next,'Курсы сохранены');
+   },'Курсы сохранены');
   },{compact:true});
 }
 
 // Экспорт создаёт локальный файл. Импорт требует корректной структуры и явного подтверждения.
 function exportData(){
- const source=loadFailed?localStorage.getItem(KEY):JSON.stringify(db,null,2);
+ const source=loadFailed?legacyRaw:JSON.stringify(db,null,2);
  assert(source,'Нет доступной копии.');
  const url=URL.createObjectURL(new Blob([source],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download='financeTracker-'+today()+'.json';
@@ -1216,15 +1830,15 @@ function exportData(){
 $('file').addEventListener('change',async e=>{
  const file=e.target.files[0];if(!file)return;e.target.value='';
  try{
-  const candidate=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
-  validate(candidate);
-  confirmAction('Восстановить данные?',`Файл «${file.name}» заменит все текущие записи и настройки. Покупок: ${candidate.purchases.length}, целей: ${candidate.goals.length}, задач: ${candidate.tasks.length}, снапшотов: ${candidate.snapshots.length}.`,'Восстановить',()=>commit(candidate,'Данные восстановлены','import'));
+  const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+  const candidate=convertBackup(raw);
+  confirmAction('Конвертировать JSON в базу?',`Копия «${file.name}» (версия ${raw.version}) заменит текущие данные в IndexedDB. Покупок: ${candidate.purchases.length}, операций: ${candidate.operations.length}, поступлений: ${candidate.incomes.length}, целей: ${candidate.goals.length}, задач: ${candidate.tasks.length}, снапшотов: ${candidate.snapshots.length}.`,'Заменить данные',()=>commit(candidate,'Данные записаны в IndexedDB','import'));
  }catch(e){
   openForm('Не удалось загрузить копию','<p class="help">Выберите корректный JSON, созданный в разделе «Управление данными». Текущие записи сохранены.</p>','',null,{compact:true});
  }
 });
 // События привязаны к документу, чтобы после перерисовки новые кнопки сразу работали.
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
  if(e.target.closest('a[href^="#"]'))drawer(false);
  const button=e.target.closest('[data-action]');if(!button)return;
  const {action,id}=button.dataset;
@@ -1234,7 +1848,7 @@ document.addEventListener('click',e=>{
    case 'menu':drawer(true);break;
    case 'close-nav':drawer(false);break;
    case 'close':$('modal').close();break;
-   case 'theme':update(next=>next.theme=id);break;
+   case 'theme':await update(next=>next.theme=id);break;
    case 'refresh':refreshRates(true);break;
    case 'rates':ratesInfo();break;
    case 'period':period=id;render();break;
@@ -1242,16 +1856,39 @@ document.addEventListener('click',e=>{
    case 'reset':resetFilters();render();break;
    case 'purchase':purchaseForm(id);break;
    case 'asset':assetForm(id);break;
+   case 'month':incomeMonth=id===incomeMonth?'all':id;render();break;
+   case 'income':incomeForm(id);break;
+   case 'key':calcKey(id);break;
+   case 'swap':[fromCode,toCode]=[toCode,fromCode];render();break;
+   case 'use-result':
+    if(!answer||!Number.isFinite(parseNum(answer))||parseNum(answer)<0)return toast('Сначала вычислите неотрицательное число.');
+    convertAmount=answer;$('convert-amount').value=answer;convert();break;
+   case 'asset-view':assetView=id;render();break;
+   case 'add-to':purchaseForm('',id);break;
+   case 'sell':tradeForm('sale',id);break;
+   case 'dividend':tradeForm('dividend',id);break;
+   case 'operation':{const op=db.operations.find(o=>o.id===id);tradeForm(op.kind,op.asset,id);break}
+   case 'deposit':depositForm(id);break;
    case 'snapshot':snapshotForm();break;
    case 'goal':case 'task':planForm(action,id);break;
-   case 'toggle':update(next=>{const t=next.tasks.find(t=>t.id===id);t.done=!t.done});break;
+   case 'toggle':await update(next=>{const t=next.tasks.find(t=>t.id===id);t.done=!t.done});break;
    case 'export':exportData();break;
    case 'import':$('file').click();break;
-   case 'clear':confirmAction('Очистить все данные?','Покупки, цены, цели, задачи, снапшоты, курсы и настройки будут удалены из этого браузера. Восстановление возможно только из резервной копии.','Удалить всё',()=>commit(emptyState(),'Данные удалены','clear'));break;
+   case 'clear':confirmAction('Очистить все данные?','Покупки, продажи, дивиденды, доходы, цели, задачи, снапшоты, курсы и настройки будут удалены из этого браузера. Восстановление возможно только из резервной копии.','Удалить всё',()=>commit(emptyState(),'Данные удалены','clear'));break;
   }
  }catch(e){toast(e.message)}
 });
+$('main').addEventListener('input',e=>{
+ if(e.target.id==='expression'){expression=e.target.value;answer='';$('calc-answer').textContent=''}
+ if(e.target.id==='convert-amount'){convertAmount=e.target.value;convert()}
+});
+$('main').addEventListener('keydown',e=>{
+ if(e.target.id==='expression'&&e.key==='Enter'){e.preventDefault();calcKey('=')}
+});
 $('main').addEventListener('change',e=>{
+ if(e.target.id==='income-year'){incomeYear=e.target.value;incomeMonth='all';render()}
+ if(e.target.id==='from-code'){fromCode=e.target.value;convert()}
+ if(e.target.id==='to-code'){toCode=e.target.value;convert()}
  const key=e.target.dataset.filter;
  if(key){filter[key]=e.target.value;render()}
 });
@@ -1260,17 +1897,16 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('hashchange',navigate);
 window.matchMedia('(max-width:960px)').addEventListener('change',()=>drawer(false));
-window.addEventListener('storage',e=>{
- if(e.key!==KEY&&e.key!==null)return;
- try{
-  const next=e.newValue?JSON.parse(e.newValue):emptyState();
-  const nextBook=validate(next);db=next;book=nextBook;
-  syncId++;syncing=false;render();
- }catch{warnStorage('В другой вкладке появились некорректные данные. Проверьте резервную копию.')}
-});
 // При смене дня обновляем сегодняшние задачи и оставшееся время до целей.
 let day=today();
 setInterval(()=>{if(day!==today()){day=today();render()}},30000);
+// В активном окне обновляем рынок раз в две минуты. Не прерываем ручной ввод.
+function refreshVisible(){
+ if(lastCheck&&!document.hidden&&!$('modal').open&&!loadFailed&&Date.now()-lastCheck>=115000)refreshRates(false,true);
+}
+setInterval(refreshVisible,120000);
+document.addEventListener('visibilitychange',refreshVisible);
+window.addEventListener('online',()=>{if(lastCheck&&!$('modal').open)refreshRates(false,true)});
 // Начальная загрузка SPA. Навигация по хешу работает и для file://.
 $('logo').innerHTML=logo+'<button class="mobile square" data-action="close-nav" aria-label="Закрыть меню">'+icon('close')+'</button>';
 $('mobile-logo').innerHTML=logo.replaceAll('logopaint','logopaintMobile');
@@ -1281,7 +1917,17 @@ $('nav').innerHTML=Object.entries(pages).map(([id,[name,ic]])=>
  `<a href="#${id}" class="nav-item" title="${name}">${icon(ic)}${id==='data'?'Данные':name}</a>`).join('');
 $('themes').innerHTML=`<button data-action="theme" data-id="light">${icon('sun')}Светлая</button><button data-action="theme" data-id="dark">${icon('moon')}Тёмная</button>`;
 $('local').innerHTML=icon('shield')+'Данные на устройстве';
-readState();book=ledger(db);navigate();refreshRates();
+async function startApp(){
+ document.body.inert=true;
+ try{await readState();listenToDatabase()}
+ catch(e){
+  loadFailed=true;
+  warnStorage('Не удалось открыть базу или перенести старые данные. Исходные записи не перезаписаны. Проверьте доступ к IndexedDB или восстановите JSON в разделе «Данные».');
+ }
+ book=ledger(db);navigate();document.body.inert=false;
+ if(!loadFailed)refreshRates();
+}
+startApp();
 </script>
 </body>
-</html>
+</html>
